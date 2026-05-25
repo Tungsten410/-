@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>邬同学 - 个人主页</title>
+    <style>
+        /* 基础样式：致敬 Apple 官网设计语言 */
+        :root {
+            --bg-color: #ffffff;
+            --secondary-bg: #f5f5f7;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent-blue: #0066cc;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-stack);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 导航栏：毛玻璃效果 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 48px;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 12px;
+            padding: 0 20px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--accent-blue);
+        }
+
+        /* 全局淡入动画 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        section {
+            padding: 100px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* 首页首屏 (Hero Section) */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at bottom, #f0f0f5 0%, #ffffff 70%);
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .hero .positioning {
+            font-size: 24px;
+            color: var(--accent-blue);
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+
+        .hero .intro {
+            font-size: 21px;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        /* 个人简介 */
+        .about h2 {
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .about-content {
+            font-size: 19px;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        /* 能力标签 */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .tag {
+            background: var(--secondary-bg);
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tag:hover {
+            background: #e8e8ed;
+            transform: scale(1.05);
+        }
+
+        /* 项目卡片 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--secondary-bg);
+            border-radius: 24px;
+            padding: 40px;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* 作品展示区 */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .work-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--secondary-bg);
+            aspect-ratio: 16 / 10;
+        }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .work-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .work-info {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* 底部 */
+        footer {
+            background: var(--secondary-bg);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .contact-btn {
+            display: inline-block;
+            background: var(--text-primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 44px; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .hero { padding-top: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">首页</a>
+        <a href="#about">关于</a>
+        <a href="#projects">项目</a>
+        <a href="#portfolio">作品集</a>
+        <a href="#contact">联系</a>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1 class="reveal">邬同学</h1>
+        <p class="positioning reveal">大数据管理与应用 | AI 探索者</p>
+        <p class="intro reveal">以数据洞察规律，用 AI 赋能创意。致力于挖掘数据深层的逻辑美学。</p>
+    </section>
+
+    <section id="about" class="about">
+        <h2 class="reveal">个人简介</h2>
+        <p class="about-content reveal">
+            来自重庆移通学院的大二学生。在数据分析领域，我追求严谨的逻辑与可视化美感；在创意领域，我积极探索 AIGC 的无限可能。
+        </p>
+        <div class="tags-container reveal">
+            <span class="tag">Python 数据分析</span>
+            <span class="tag">Pandas / Matplotlib</span>
+            <span class="tag">AIGC 视觉创作</span>
+            <span class="tag">大数据清洗</span>
+            <span class="tag">Windows/Linux 维护</span>
+            <span class="tag">提示词工程</span>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="reveal" style="text-align: center; font-size: 40px; margin-bottom: 40px;">实践经历</h2>
+        <div class="grid-container">
+            <div class="card reveal">
+                <h3>电商用户行为分析</h3>
+                <p>参与处理 70 万行级的真实电商数据，通过统计建模挖掘用户各时段行为变化趋势。利用 Pandas 进行数据清洗，并完成专业级可视化报表输出。</p>
+            </div>
+            <div class="card reveal">
+                <h3>数字化个人品牌建设</h3>
+                <span style="color: var(--accent-blue); font-size: 14px; font-weight: 500;">AI 创作</span>
+                <p>深度运用 Gemini 等大模型协作，进行提示词工程实践。独立完成从逻辑构建到视觉生成的全链路 AI 形象创作。</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2 class="reveal" style="text-align: center; font-size: 40px; margin-bottom: 40px;">作品展示</h2>
+        <div class="portfolio-grid">
+            <div class="work-item reveal">
+                <img src="chart.png" alt="可视化图表" onerror="this.src='https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1000'">
+                <div class="work-info">
+                    <h4>数据可视化实践</h4>
+                    <p>电商用户行为趋势分析图</p>
+                </div>
+            </div>
+            <div class="work-item reveal">
+                <img src="ai-image.png" alt="AI 生成作品" onerror="this.src='https://images.unsplash.com/photo-1675557010061-007f3560662d?auto=format&fit=crop&q=80&w=1000'">
+                <div class="work-info">
+                    <h4>AIGC 探索</h4>
+                    <p>AI 驱动的角色视觉创作</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2 class="reveal">期待与您交流</h2>
+        <p class="reveal" style="color: var(--text-secondary); margin-bottom: 30px;">
+            无论您是对大数据分析感兴趣，还是想聊聊 AI 创作的未来。
+        </p>
+        <a href="mailto:tungsten410@outlook.com" class="contact-btn reveal">发送邮件</a>
+        <div class="reveal" style="margin-top: 40px; font-size: 14px; color: #babbbe;">
+            <p>Email: tungsten410@outlook.com</p>
+            <p>Location: 中国 · 重庆</p>
+        </div>
+    </footer>
+
+    <script>
+        // 滚动显示脚本
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // 初始化
+        reveal();
+    </script>
+</body>
+</html>
